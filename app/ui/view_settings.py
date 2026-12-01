@@ -90,6 +90,10 @@ class SettingsView(tk.Frame):
         options = [("auto", t("auto", lang))]
         options += [(name, name) for name in self.app.stt.available_engines()]
         self._choices(section, t("set_engine", lang), "stt_engine", options)
+        if "whisper" in self.app.stt.available_engines():
+            self._choices(section, t("whisper_size", lang), "whisper_model",
+                          [(n, n) for n in ("tiny", "base", "small", "medium")],
+                          on_change=self.app.stt.reset_models)
         self._mic_picker(section, t("set_mic", lang))
         self._toggle(section, t("set_snap", lang), "snap_to_phrases")
         self._toggle(section, t("offline_only", lang), "offline_only",

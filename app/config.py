@@ -82,6 +82,7 @@ DEFAULT_SETTINGS = {
     "mic_index": None,
     "snap_to_phrases": True,   # correct recognition against the phrase board
     "offline_only": True,      # refuse engines that need the internet
+    "whisper_model": "small",  # tiny|base|small|medium - size vs speed
     "kiosk": False,
 }
 

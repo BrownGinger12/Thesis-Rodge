@@ -30,13 +30,20 @@ $PY -m pip install $PIP_FLAGS -r "$HERE/requirements.txt"
 
 echo "==> Offline speech-recognition models"
 $PY "$HERE/tools/fetch_models.py" --list
-read -r -p "Download them now? English 40MB + Filipino 320MB [y/N] " REPLY
+read -r -p "Download the Vosk English model now? 40MB [y/N] " REPLY
 if [[ "${REPLY:-}" =~ ^[Yy]$ ]]; then
-    $PY "$HERE/tools/fetch_models.py"
-else
-    echo "Skipped. Without them the app falls back to Google and needs internet."
-    echo "Run it later with: python3 tools/fetch_models.py"
+    $PY "$HERE/tools/fetch_models.py" --only en
 fi
+
+echo
+echo "Tagalog and Hiligaynon recognition uses faster-whisper."
+echo "On a Raspberry Pi the 'base' model is the usual compromise; 'small' is"
+echo "more accurate but noticeably slower."
+read -r -p "Download a Whisper model now? [tiny/base/small/N] " WSIZE
+case "${WSIZE:-n}" in
+    tiny|base|small|medium) $PY "$HERE/tools/fetch_models.py" --whisper "$WSIZE" ;;
+    *) echo "Skipped. Run later: python3 tools/fetch_models.py --whisper base" ;;
+esac
 
 cat <<'NOTE'
 

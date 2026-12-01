@@ -112,20 +112,58 @@ def fetch(key: str, force: bool = False) -> bool:
     return True
 
 
+def fetch_whisper(size: str | None = None) -> bool:
+    """Pre-download the faster-whisper weights.
+
+    Whisper normally fetches these from Hugging Face the first time it runs.
+    Doing it here means the device never needs the network later - which the
+    app enforces: in offline-only mode it refuses to download mid-sentence.
+    """
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        print("whisper: faster-whisper is not installed "
+              "(pip install faster-whisper)")
+        return False
+
+    from app.config import Settings
+
+    size = size or Settings.load().get("whisper_model") or "small"
+    print(f"whisper: downloading model '{size}' from Hugging Face "
+          f"(this is cached in ~/.cache/huggingface)")
+    started = time.time()
+    try:
+        WhisperModel(size, device="cpu", compute_type="int8")
+    except Exception as exc:
+        print(f"whisper: download failed: {exc}")
+        return False
+    print(f"whisper: model '{size}' ready in {time.time() - started:.0f}s")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=sorted(MODELS), action="append",
-                        help="download just this model (repeatable)")
+                        help="download just this Vosk model (repeatable)")
     parser.add_argument("--force", action="store_true",
                         help="re-download even if already installed")
     parser.add_argument("--list", action="store_true",
                         help="show the models and exit")
+    parser.add_argument("--whisper", nargs="?", const="", metavar="SIZE",
+                        help="download the faster-whisper weights instead "
+                             "(tiny|base|small|medium; default from settings)")
     args = parser.parse_args()
 
     ensure_dirs()
     if args.list:
         print(describe())
         return 0
+
+    if args.whisper is not None:
+        ok = fetch_whisper(args.whisper or None)
+        print("\nDone. Check it with:  python main.py --check" if ok
+              else "\nDownload failed.")
+        return 0 if ok else 1
 
     wanted = args.only or list(MODELS)
     ok = all(fetch(key, args.force) for key in wanted)

@@ -119,7 +119,9 @@ class SpeechToText:
         if self._has_vosk():
             out.append("vosk")
         if self._has_whisper():
-            out.append("whisper")
+            # Installed but un-downloaded weights are no use offline.
+            if self.whisper_cached() or not self.settings.get("offline_only", True):
+                out.append("whisper")
         if self.sr is not None:
             out.append("google")
         return out
@@ -141,11 +143,15 @@ class SpeechToText:
             vosk_note = "vosk (not installed)"
             vosk_ok = False
         rows.append(("vosk", vosk_ok, vosk_note))
-        rows.append((
-            "whisper",
-            self._has_whisper(),
-            "faster-whisper offline" if self._has_whisper() else "whisper (not installed)",
-        ))
+        if self._has_whisper():
+            name = self.whisper_model_name()
+            cached = self.whisper_cached(name)
+            whisper_note = (f"faster-whisper offline [model '{name}'"
+                            f"{'' if cached else ' NOT downloaded'}]")
+            whisper_ok = cached or not self.settings.get("offline_only", True)
+        else:
+            whisper_note, whisper_ok = "whisper (not installed)", False
+        rows.append(("whisper", whisper_ok, whisper_note))
         rows.append((
             "google",
             self.sr is not None,
@@ -178,6 +184,11 @@ class SpeechToText:
     # ------------------------------------------------------------ recording
     def cancel(self) -> None:
         self._cancel.set()
+
+    def reset_models(self) -> None:
+        """Drop loaded models so a changed setting takes effect next time."""
+        self._whisper_model = None
+        self._vosk_models.clear()
 
     def listen_async(self, lang: str, on_status, on_result) -> bool:
         """Record and recognise on a worker thread.
@@ -285,29 +296,57 @@ class SpeechToText:
         rec.AcceptWaveform(raw)
         return (_json.loads(rec.FinalResult()) or {}).get("text", "").strip()
 
+    def whisper_model_name(self) -> str:
+        """Model size: the env var wins, then the setting, then a default."""
+        return (os.environ.get("HAMBAL_WHISPER_MODEL")
+                or self.settings.get("whisper_model")
+                or "small")
+
+    def whisper_cached(self, name: str | None = None) -> bool:
+        """True when the model is already on disk, so no download is needed."""
+        name = name or self.whisper_model_name()
+        if os.path.isdir(name):          # a local model directory
+            return True
+        try:
+            from huggingface_hub.constants import HF_HUB_CACHE
+        except Exception:
+            HF_HUB_CACHE = os.path.join(
+                os.path.expanduser("~"), ".cache", "huggingface", "hub")
+        repo = f"models--Systran--faster-whisper-{name}"
+        return os.path.isdir(os.path.join(HF_HUB_CACHE, repo))
+
     def _recognize_whisper(self, audio, lang: str) -> str:
         code = WHISPER_CODES.get(lang, "en")
         path = os.path.join(tempfile.gettempdir(), "hambal_stt.wav")
         with open(path, "wb") as fh:
             fh.write(audio.get_wav_data(convert_rate=16000, convert_width=2))
+
+        name = self.whisper_model_name()
+        # Whisper fetches its weights from Hugging Face on first use. In
+        # offline-only mode that would quietly break the promise that nothing
+        # leaves the device, so refuse rather than download.
+        offline = bool(self.settings.get("offline_only", True))
+        if offline and not self.whisper_cached(name):
+            raise RuntimeError(
+                f"whisper model '{name}' is not downloaded - "
+                f"run: python tools/fetch_models.py --whisper")
+
         try:
             from faster_whisper import WhisperModel
 
             if self._whisper_model is None:
                 self._whisper_model = WhisperModel(
-                    os.environ.get("HAMBAL_WHISPER_MODEL", "small"),
-                    device="cpu",
-                    compute_type="int8",
+                    name, device="cpu", compute_type="int8",
+                    local_files_only=offline,
                 )
-            segments, _info = self._whisper_model.transcribe(path, language=code, beam_size=1)
+            segments, _info = self._whisper_model.transcribe(
+                path, language=code, beam_size=1)
             return " ".join(seg.text.strip() for seg in segments).strip()
         except ImportError:
             import whisper
 
             if self._whisper_model is None:
-                self._whisper_model = whisper.load_model(
-                    os.environ.get("HAMBAL_WHISPER_MODEL", "small")
-                )
+                self._whisper_model = whisper.load_model(name)
             result = self._whisper_model.transcribe(path, language=code)
             return (result.get("text") or "").strip()
 

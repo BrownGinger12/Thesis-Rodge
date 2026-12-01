@@ -63,30 +63,49 @@ nothing leaves the device.
 
 | Function | Offline engine used |
 |---|---|
-| Speech output | `espeak-ng` on the Pi, built-in SAPI on Windows, Piper or recorded clips if present |
-| Speech input | `vosk`, from the models in `data/models/` |
+| Speech output, all three languages | `espeak-ng` on the Pi, built-in SAPI on Windows, Piper or recorded clips if present |
+| Speech input, English | `vosk` with the model in `data/models/vosk-en` |
+| Speech input, Tagalog and Hiligaynon | `faster-whisper` |
 
-Speech **output** is offline out of the box. Speech **input** needs the models
+Speech **output** is offline out of the box. Speech **input** needs weights
 downloaded once:
 
 ```bash
-python tools/fetch_models.py          # both languages
-python tools/fetch_models.py --list   # sizes and licences, without downloading
-python tools/fetch_models.py --only en
+python tools/fetch_models.py --only en     # Vosk English, 40 MB
+python tools/fetch_models.py --whisper     # Whisper, for Tagalog/Hiligaynon
+python tools/fetch_models.py --list        # sizes and licences, no download
 ```
 
-| Model | Covers | Size | Licence |
-|---|---|---|---|
-| `vosk-model-small-en-us-0.15` | English | 40 MB | Apache 2.0 |
-| `vosk-model-tl-ph-generic-0.6` | Tagalog, and Hiligaynon by proxy | 320 MB | **CC-BY-NC-SA 4.0** |
+### Why two different engines
 
-> The Filipino model is by **feddybear** and is licensed CC-BY-NC-SA 4.0:
-> academic use is fine, but it requires attribution and forbids commercial
-> use. Credit it in your thesis and do not ship it in a product.
+| | Engine | Why |
+|---|---|---|
+| English | Vosk small | 40 MB, fast enough to feel instant on a Pi |
+| Tagalog | Whisper | Whisper supports Tagalog directly and is more accurate |
+| Hiligaynon | Whisper, asked for Tagalog | No engine has a Hiligaynon model; Tagalog is the closest, and phrase snapping corrects the rest |
 
-There is no Vosk model for Hiligaynon, Cebuano or any other Philippine
-language besides Filipino, so Hiligaynon input runs through the Filipino
-model and then through phrase snapping (described below).
+Vosk *does* publish a Filipino model (`vosk-model-tl-ph-generic-0.6`, by
+feddybear) and the app will use it if you place it in `data/models/vosk-tl`.
+It was not used here for three reasons: it is 314 MB, the only host serves it
+at about 15 KB/s (roughly six hours), and it is **CC-BY-NC-SA 4.0**, which
+requires attribution and forbids commercial use. Whisper downloads in minutes
+from a fast CDN and is MIT-licensed. If you do install it, Vosk takes priority
+for Tagalog automatically and is much lighter on a Pi — credit feddybear if so.
+
+### Whisper model size
+
+Set in Settings → *Speech input*, or with `HAMBAL_WHISPER_MODEL`. Bigger is
+more accurate and slower; this matters far more on a Pi than on a desktop.
+
+| Size | Download | Notes |
+|---|---|---|
+| `tiny` | ~75 MB | fastest; usable on a Pi 4, weakest accuracy |
+| `base` | ~145 MB | the usual compromise on a Raspberry Pi |
+| `small` | ~480 MB | the default here; best accuracy, slowest |
+
+**Benchmark it on your actual Pi before committing to a size** — CPU speed
+there is very different from a desktop, and a communication aid that takes
+ten seconds to understand a sentence is not usable in conversation.
 
 **The guarantee is enforced, not just documented.** Settings → *Speech input* →
 *Offline only* is on by default, and while it is on the app refuses to use any
@@ -169,7 +188,7 @@ option per language; nothing is hard-coded to one back end.
 | Engine | Offline | Install |
 |---|---|---|
 | `vosk` | yes | `pip install vosk`, then `python tools/fetch_models.py` *(the default)* |
-| `whisper` | yes | `pip install faster-whisper` (set `HAMBAL_WHISPER_MODEL` to pick a size) |
+| `whisper` | yes | `pip install faster-whisper`, then `python tools/fetch_models.py --whisper` *(the default for Tagalog and Hiligaynon)* |
 | `google` | **no** | included with `SpeechRecognition`; needs `flac` on Linux. Blocked while *Offline only* is on |
 
 Settings → *Speech output* / *Speech input* lets you pin a specific engine
@@ -266,7 +285,8 @@ defaults.
 | Sound on HDMI instead of the speaker | `sudo raspi-config` → System → Audio |
 | `No microphone found` | `arecord -l` to confirm the USB mic is seen; pick it in Settings → Microphone |
 | Google recognition fails on Linux | `sudo apt install flac` |
-| *No recogniser installed* on the Listen screen | the offline models are missing: `python tools/fetch_models.py`. `--check` names which languages have none |
+| *No recogniser installed* on the Listen screen | the offline weights are missing: `python tools/fetch_models.py --only en` and `--whisper`. `--check` names which languages have none |
+| Tagalog recognition is very slow on the Pi | use a smaller Whisper model: Settings → *Whisper model size* → `base` or `tiny` |
 | I want to use Google recognition | Settings → Speech input → turn *Offline only* off |
 | Recognition always times out | raise *Listen timeout* in Settings, and move the mic closer — the Pi calibrates for background noise for 0.4 s before each recording |
 | Tagalog sounds wrong | your espeak-ng build may have no `tl` voice and is falling back to Spanish; `--check` shows the voice chosen. Install gTTS for better Tagalog |
