@@ -176,7 +176,11 @@ class SpeechToText:
             order.append("whisper")
         if "google" in available:
             order.append("google")
-        for name in available:  # vosk with a fallback-language model, etc.
+        for name in available:
+            # Vosk is only listed for a language it actually has a model for;
+            # otherwise it would be a fallback that returns confident nonsense.
+            if name == "vosk" and not self.vosk_model_path(lang):
+                continue
             if name not in order:
                 order.append(name)
         return order
@@ -284,7 +288,10 @@ class SpeechToText:
 
         from vosk import KaldiRecognizer, Model, SetLogLevel
 
-        path = self.vosk_model_path(lang) or self.vosk_model_path("en")
+        # Only ever use a model built for this language. Running Tagalog
+        # through the English model does not fail - it returns fluent-looking
+        # English nonsense, which a communication aid would then say out loud.
+        path = self.vosk_model_path(lang)
         if path is None:
             return ""
         key = str(path)
@@ -317,10 +324,6 @@ class SpeechToText:
 
     def _recognize_whisper(self, audio, lang: str) -> str:
         code = WHISPER_CODES.get(lang, "en")
-        path = os.path.join(tempfile.gettempdir(), "hambal_stt.wav")
-        with open(path, "wb") as fh:
-            fh.write(audio.get_wav_data(convert_rate=16000, convert_width=2))
-
         name = self.whisper_model_name()
         # Whisper fetches its weights from Hugging Face on first use. In
         # offline-only mode that would quietly break the promise that nothing
@@ -333,18 +336,29 @@ class SpeechToText:
 
         try:
             from faster_whisper import WhisperModel
+            import numpy as np
 
             if self._whisper_model is None:
                 self._whisper_model = WhisperModel(
                     name, device="cpu", compute_type="int8",
                     local_files_only=offline,
                 )
+            # Hand Whisper the samples directly instead of a file path. Given
+            # a path it decodes with PyAV, whose API has drifted away from
+            # what faster-whisper calls (av.open(metadata_errors=...) is gone
+            # in PyAV 19). We already hold 16 kHz PCM, so skip that entirely:
+            # fewer moving parts, no temp file, and no version coupling.
+            raw = audio.get_raw_data(convert_rate=16000, convert_width=2)
+            samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
             segments, _info = self._whisper_model.transcribe(
-                path, language=code, beam_size=1)
+                samples, language=code, beam_size=1)
             return " ".join(seg.text.strip() for seg in segments).strip()
         except ImportError:
             import whisper
 
+            path = os.path.join(tempfile.gettempdir(), "hambal_stt.wav")
+            with open(path, "wb") as fh:
+                fh.write(audio.get_wav_data(convert_rate=16000, convert_width=2))
             if self._whisper_model is None:
                 self._whisper_model = whisper.load_model(name)
             result = self._whisper_model.transcribe(path, language=code)
