@@ -20,7 +20,14 @@ import os
 import tempfile
 import threading
 
-from .config import GOOGLE_STT_CODES, MODELS_DIR, VOSK_MODEL_CHAIN, WHISPER_CODES
+from .config import (
+    GOOGLE_STT_CODES,
+    MODELS_DIR,
+    TEMP_PREFIX,
+    VOSK_MODEL_CHAIN,
+    WHISPER_CODES,
+    WHISPER_ENV,
+)
 
 
 class STTResult:
@@ -305,7 +312,7 @@ class SpeechToText:
 
     def whisper_model_name(self) -> str:
         """Model size: the env var wins, then the setting, then a default."""
-        return (os.environ.get("HAMBAL_WHISPER_MODEL")
+        return (os.environ.get(WHISPER_ENV)
                 or self.settings.get("whisper_model")
                 or "small")
 
@@ -356,7 +363,7 @@ class SpeechToText:
         except ImportError:
             import whisper
 
-            path = os.path.join(tempfile.gettempdir(), "hambal_stt.wav")
+            path = os.path.join(tempfile.gettempdir(), f"{TEMP_PREFIX}_stt.wav")
             with open(path, "wb") as fh:
                 fh.write(audio.get_wav_data(convert_rate=16000, convert_width=2))
             if self._whisper_model is None:

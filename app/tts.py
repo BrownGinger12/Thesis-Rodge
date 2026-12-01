@@ -38,6 +38,7 @@ from .config import (
     LEXICON_FILE,
     PIPER_DIR,
     SAPI_VOICE_CHAIN,
+    TEMP_PREFIX,
 )
 
 CREATE_NO_WINDOW = 0x08000000 if IS_WINDOWS else 0
@@ -350,7 +351,7 @@ class PiperEngine(BaseEngine):
         model = self.model_for(lang)
         if not model:
             return False
-        out = os.path.join(tempfile.gettempdir(), "hambal_piper.wav")
+        out = os.path.join(tempfile.gettempdir(), f"{TEMP_PREFIX}_piper.wav")
         # Piper length_scale: >1 is slower. 150 wpm is our neutral reference.
         length_scale = max(0.5, min(2.0, 150.0 / max(60, rate)))
         try:
@@ -500,7 +501,7 @@ class SapiEngine(BaseEngine):
             return False
         # The job goes through a UTF-8 file, never the command line, so
         # quotes, accents and enye cannot break or inject into the script.
-        job = os.path.join(tempfile.gettempdir(), "hambal_sapi_job.txt")
+        job = os.path.join(tempfile.gettempdir(), f"{TEMP_PREFIX}_sapi_job.txt")
         sapi_rate = max(-10, min(10, int(round((rate - 200) / 20.0))))
         sapi_volume = max(0, min(100, int(round(volume * 100))))
         try:
@@ -653,7 +654,7 @@ class GttsEngine(BaseEngine):
         from gtts import gTTS
 
         code = {"en": "en", "tl": "tl", "hil": "tl"}.get(lang, "en")
-        out = os.path.join(tempfile.gettempdir(), "hambal_gtts.mp3")
+        out = os.path.join(tempfile.gettempdir(), f"{TEMP_PREFIX}_gtts.mp3")
         try:
             gTTS(text=text, lang=code, slow=(rate < 130)).save(out)
         except Exception as exc:

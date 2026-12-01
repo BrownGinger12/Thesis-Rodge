@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up Hambal on Raspberry Pi OS (Bookworm or newer).
+# Set up Tingog on Raspberry Pi OS (Bookworm or newer).
 #   chmod +x install_pi.sh && ./install_pi.sh
 set -euo pipefail
 
@@ -60,11 +60,11 @@ NOTE
 echo "==> Checking the installation"
 $PY "$HERE/main.py" --check || true
 
-read -r -p "Start Hambal automatically when the desktop loads? [y/N] " REPLY
+read -r -p "Start Tingog automatically when the desktop loads? [y/N] " REPLY
 if [[ "${REPLY:-}" =~ ^[Yy]$ ]]; then
     mkdir -p "$HOME/.config/autostart"
-    sed "s|__DIR__|$HERE|g" "$HERE/pi/hambal.desktop" \
-        > "$HOME/.config/autostart/hambal.desktop"
+    sed "s|__DIR__|$HERE|g" "$HERE/pi/tingog.desktop" \
+        > "$HOME/.config/autostart/tingog.desktop"
     echo "Autostart entry written to $HOME/.config/autostart/hambal.desktop"
 fi
 

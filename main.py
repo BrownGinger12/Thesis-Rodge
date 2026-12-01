@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hambal - a trilingual (English / Hiligaynon / Tagalog) communication aid.
+"""Tingog - a trilingual (English / Hiligaynon / Tagalog) communication aid.
 
 Built for a Raspberry Pi with the official 7 inch 800x480 touchscreen, and
 runs on any desktop for development.
@@ -18,7 +18,7 @@ from app.config import LANGUAGES, Settings, ensure_dirs
 
 
 def parse_args(argv=None):
-    parser = argparse.ArgumentParser(prog="hambal", description=__doc__)
+    parser = argparse.ArgumentParser(prog="tingog", description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--windowed", action="store_true",
                        help="run in a window instead of fullscreen")
@@ -44,16 +44,17 @@ def main(argv=None) -> int:
         print(report(settings))
         return 0
 
+    # Flags apply to this run only and are never written back to settings.
     if args.windowed:
-        settings.set("fullscreen", False, save=False)
+        settings.override("fullscreen", False)
     if args.fullscreen:
-        settings.set("fullscreen", True, save=False)
+        settings.override("fullscreen", True)
     if args.kiosk:
-        settings.set("kiosk", True, save=False)
-        settings.set("fullscreen", True, save=False)
-        settings.set("hide_cursor", True, save=False)
+        settings.override("kiosk", True)
+        settings.override("fullscreen", True)
+        settings.override("hide_cursor", True)
     if args.lang:
-        settings.set("language", args.lang, save=False)
+        settings.override("language", args.lang)
 
     try:
         import tkinter  # noqa: F401

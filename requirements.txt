@@ -1,4 +1,4 @@
-# Hambal - Python dependencies
+# Tingog - Python dependencies
 #
 # The interface itself only needs tkinter, which is part of the standard
 # library (on Raspberry Pi OS / Debian: sudo apt install python3-tk).
@@ -29,5 +29,5 @@ pyttsx3>=2.90                # OS voices; used as a fallback
 # gTTS>=2.5.1                # ONLINE Google voices. Nicer Tagalog prosody,
 #                            # but it sends your text to Google.
 #
-# Whisper model size is set in Settings, or with HAMBAL_WHISPER_MODEL.
+# Whisper model size is set in Settings, or with TINGOG_WHISPER_MODEL.
 # tiny/base are much faster on a Raspberry Pi; small is more accurate.

@@ -6,8 +6,8 @@ import os
 import sys
 from pathlib import Path
 
-APP_ID = "hambal"
-APP_NAME = "Hambal"
+APP_ID = "tingog"
+APP_NAME = "Tingog"
 APP_TAGLINE = "Trilingual Communication Aid"
 APP_VERSION = "1.0.0"
 
@@ -42,6 +42,12 @@ ESPEAK_VOICE_CHAIN = {
     "tl": ["tl", "fil", "es-la", "es", "id", "ms"],
     "hil": ["hil", "ceb", "tl", "fil", "es-la", "es", "id", "ms"],
 }
+
+#: Prefix for this app's scratch files, so they are easy to spot in TEMP.
+TEMP_PREFIX = APP_ID
+
+#: Environment variable that overrides the Whisper model size.
+WHISPER_ENV = "TINGOG_WHISPER_MODEL"
 
 # Windows SAPI voice preferences per language.  Windows ships no Filipino
 # voice, so Tagalog and Hiligaynon fall back to a Spanish voice: its vowels
@@ -103,6 +109,10 @@ class Settings:
         self.data = dict(DEFAULT_SETTINGS)
         if data:
             self.data.update({k: v for k, v in data.items() if k in DEFAULT_SETTINGS})
+        # Values forced by a command-line flag for this run only. They apply
+        # immediately but are never written back, so `--windowed` once does
+        # not silently turn fullscreen off for good.
+        self._overrides: dict = {}
 
     @classmethod
     def load(cls) -> "Settings":
@@ -112,12 +122,23 @@ class Settings:
         except (OSError, ValueError):
             return cls()
 
+    def override(self, key: str, value) -> None:
+        """Force a value for this run without ever persisting it."""
+        if key not in DEFAULT_SETTINGS:
+            return
+        self._overrides.setdefault(key, self.data.get(key))
+        self.data[key] = value
+
     def save(self) -> None:
+        payload = dict(self.data)
+        # Write what the user chose, not what a command-line flag forced.
+        for key, original in self._overrides.items():
+            payload[key] = original
         try:
             DATA_DIR.mkdir(parents=True, exist_ok=True)
             tmp = SETTINGS_FILE.with_suffix(".tmp")
             with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump(self.data, fh, indent=2)
+                json.dump(payload, fh, indent=2)
             os.replace(tmp, SETTINGS_FILE)
         except OSError as exc:  # read-only SD card, etc.
             print(f"[settings] could not save: {exc}", file=sys.stderr)
@@ -126,6 +147,8 @@ class Settings:
         return self.data.get(key, DEFAULT_SETTINGS.get(key, default))
 
     def set(self, key, value, save: bool = True):
+        # An explicit choice in Settings beats a flag and does persist.
+        self._overrides.pop(key, None)
         self.data[key] = value
         if save:
             self.save()

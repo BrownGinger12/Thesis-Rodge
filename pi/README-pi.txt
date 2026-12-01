@@ -34,5 +34,5 @@ Running
   Escape or F11 leaves fullscreen.  Ctrl+Q quits.
 
 Autostart
-  ./install_pi.sh offers to install pi/hambal.desktop into
+  ./install_pi.sh offers to install pi/tingog.desktop into
   ~/.config/autostart/.  Edit that file to change the launch flags.

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Hambal
+Name=Tingog
 Comment=Trilingual communication aid (English / Hiligaynon / Tagalog)
 Exec=python3 __DIR__/main.py --kiosk
 Path=__DIR__

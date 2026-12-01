@@ -1,10 +1,11 @@
-# Hambal — Trilingual Communication Aid
+# Tingog — Trilingual Communication Aid
 
 A Python/Tkinter speech application for a **Raspberry Pi with a 7-inch (800×480)
 touchscreen**. It speaks and listens in **English, Hiligaynon and Tagalog**, and
 everything is reachable by finger — no mouse, no physical keyboard.
 
-*Hambal* is Hiligaynon for "speech / to say". Rename it freely in `app/config.py`.
+*Tingog* is Hiligaynon for "voice". The name lives in `APP_NAME` in
+`app/config.py`; everything else follows from it.
 
 ## What it does
 
@@ -25,7 +26,7 @@ languages.
 ### Raspberry Pi
 
 ```bash
-git clone <your-repo> hambal && cd hambal
+git clone <your-repo> tingog && cd tingog
 chmod +x install_pi.sh
 ./install_pi.sh          # apt + pip packages, offline models, autostart
 python3 main.py
@@ -94,7 +95,7 @@ for Tagalog automatically and is much lighter on a Pi — credit feddybear if so
 
 ### Whisper model size
 
-Set in Settings → *Speech input*, or with `HAMBAL_WHISPER_MODEL`. Bigger is
+Set in Settings → *Speech input*, or with `TINGOG_WHISPER_MODEL`. Bigger is
 more accurate and slower; this matters far more on a Pi than on a desktop.
 
 | Size | Download | Notes |

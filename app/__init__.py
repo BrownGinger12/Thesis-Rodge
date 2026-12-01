@@ -1,1 +1,1 @@
-"""Hambal - trilingual communication aid (English / Hiligaynon / Tagalog)."""
+"""Tingog - trilingual communication aid (English / Hiligaynon / Tagalog)."""
