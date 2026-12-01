@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hambal
+Comment=Trilingual communication aid (English / Hiligaynon / Tagalog)
+Exec=python3 __DIR__/main.py --kiosk
+Path=__DIR__
+Icon=audio-input-microphone
+Terminal=false
+Categories=Utility;Accessibility;
+X-GNOME-Autostart-enabled=true

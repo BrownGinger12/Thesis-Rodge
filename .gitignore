@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/settings.json
+data/history.json
+data/clips/**/*.wav
+data/clips/**/*.mp3
+data/models/
+data/piper/

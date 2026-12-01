@@ -1,0 +1,31 @@
+# Hambal - Python dependencies
+#
+# The interface itself only needs tkinter, which is part of the standard
+# library (on Raspberry Pi OS / Debian: sudo apt install python3-tk).
+# Everything below is for speech.
+#
+# As configured here the app runs FULLY OFFLINE. Nothing contacts the network
+# unless you install gTTS below and select it in Settings.
+
+# ---- speech to text (offline) --------------------------------------------
+SpeechRecognition>=3.10      # microphone capture, endpointing, device list
+PyAudio>=0.2.13              # microphone device access used by the above
+vosk>=0.3.45                 # offline recognition engine
+                             # The models are a separate download:
+                             #     python tools/fetch_models.py
+                             # English 40 MB, Filipino/Tagalog 320 MB, into
+                             # data/models/. Without them, recognition falls
+                             # back to Google and needs an internet connection.
+
+# ---- text to speech (offline) --------------------------------------------
+pyttsx3>=2.90                # OS voices; used as a fallback
+                             # Windows speaks through the built-in SAPI engine
+                             # and the Raspberry Pi through espeak-ng, which is
+                             # installed with apt rather than pip.
+
+# ---- optional ------------------------------------------------------------
+# gTTS>=2.5.1                # ONLINE Google voices. Nicer Tagalog prosody,
+#                            # but it sends your text to Google.
+# faster-whisper>=1.0.0      # offline recognition, more accurate than Vosk on
+#                            # Tagalog, but much slower on a Raspberry Pi.
+#                            # Set HAMBAL_WHISPER_MODEL to pick a size.

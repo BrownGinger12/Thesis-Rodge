@@ -1,0 +1,838 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "quick",
+      "icon": "!",
+      "en": "Quick",
+      "hil": "Dasig",
+      "tl": "Mabilis"
+    },
+    {
+      "id": "needs",
+      "icon": "*",
+      "en": "Needs",
+      "hil": "Kinahanglan",
+      "tl": "Kailangan"
+    },
+    {
+      "id": "greetings",
+      "icon": "@",
+      "en": "Greetings",
+      "hil": "Pangabay",
+      "tl": "Pagbati"
+    },
+    {
+      "id": "feelings",
+      "icon": "~",
+      "en": "Feelings",
+      "hil": "Balatyagon",
+      "tl": "Damdamin"
+    },
+    {
+      "id": "health",
+      "icon": "+",
+      "en": "Health",
+      "hil": "Lawas",
+      "tl": "Kalusugan"
+    },
+    {
+      "id": "food",
+      "icon": "o",
+      "en": "Food",
+      "hil": "Pagkaon",
+      "tl": "Pagkain"
+    },
+    {
+      "id": "people",
+      "icon": "&",
+      "en": "People",
+      "hil": "Mga Tawo",
+      "tl": "Mga Tao"
+    },
+    {
+      "id": "places",
+      "icon": ">",
+      "en": "Places",
+      "hil": "Mga Lugar",
+      "tl": "Mga Lugar"
+    },
+    {
+      "id": "custom",
+      "icon": "#",
+      "en": "My phrases",
+      "hil": "Akon hambal",
+      "tl": "Sarili ko"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "d001",
+      "cat": "quick",
+      "en": "Yes",
+      "hil": "Huo",
+      "tl": "Oo",
+      "custom": false
+    },
+    {
+      "id": "d002",
+      "cat": "quick",
+      "en": "No",
+      "hil": "Indi",
+      "tl": "Hindi",
+      "custom": false
+    },
+    {
+      "id": "d003",
+      "cat": "quick",
+      "en": "Thank you",
+      "hil": "Salamat",
+      "tl": "Salamat",
+      "custom": false
+    },
+    {
+      "id": "d004",
+      "cat": "quick",
+      "en": "Please",
+      "hil": "Palihog",
+      "tl": "Pakiusap",
+      "custom": false
+    },
+    {
+      "id": "d005",
+      "cat": "quick",
+      "en": "Maybe",
+      "hil": "Siguro",
+      "tl": "Siguro",
+      "custom": false
+    },
+    {
+      "id": "d006",
+      "cat": "quick",
+      "en": "I do not know",
+      "hil": "Wala ko kabalo",
+      "tl": "Hindi ko alam",
+      "custom": false
+    },
+    {
+      "id": "d007",
+      "cat": "quick",
+      "en": "I understand",
+      "hil": "Nasabtan ko",
+      "tl": "Naiintindihan ko",
+      "custom": false
+    },
+    {
+      "id": "d008",
+      "cat": "quick",
+      "en": "I do not understand",
+      "hil": "Wala ko kasabot",
+      "tl": "Hindi ko maintindihan",
+      "custom": false
+    },
+    {
+      "id": "d009",
+      "cat": "quick",
+      "en": "Please repeat that",
+      "hil": "Palihog sulita",
+      "tl": "Pakiulit nga",
+      "custom": false
+    },
+    {
+      "id": "d010",
+      "cat": "quick",
+      "en": "Please speak slowly",
+      "hil": "Palihog maghambal sing hinay-hinay",
+      "tl": "Pakibagalan ang pagsasalita",
+      "custom": false
+    },
+    {
+      "id": "d011",
+      "cat": "quick",
+      "en": "Wait a moment",
+      "hil": "Hulat anay",
+      "tl": "Maghintay lang",
+      "custom": false
+    },
+    {
+      "id": "d012",
+      "cat": "quick",
+      "en": "Stop",
+      "hil": "Untat",
+      "tl": "Tumigil",
+      "custom": false
+    },
+    {
+      "id": "d013",
+      "cat": "needs",
+      "en": "I am hungry",
+      "hil": "Ginagutom ako",
+      "tl": "Nagugutom ako",
+      "custom": false
+    },
+    {
+      "id": "d014",
+      "cat": "needs",
+      "en": "I am thirsty",
+      "hil": "Ginauhaw ako",
+      "tl": "Nauuhaw ako",
+      "custom": false
+    },
+    {
+      "id": "d015",
+      "cat": "needs",
+      "en": "I want water",
+      "hil": "Gusto ko sang tubig",
+      "tl": "Gusto ko ng tubig",
+      "custom": false
+    },
+    {
+      "id": "d016",
+      "cat": "needs",
+      "en": "I want to eat",
+      "hil": "Gusto ko magkaon",
+      "tl": "Gusto kong kumain",
+      "custom": false
+    },
+    {
+      "id": "d017",
+      "cat": "needs",
+      "en": "I need the bathroom",
+      "hil": "Kinahanglan ko magkadto sa kasilyas",
+      "tl": "Kailangan ko ang banyo",
+      "custom": false
+    },
+    {
+      "id": "d018",
+      "cat": "needs",
+      "en": "I am tired",
+      "hil": "Kapoy ako",
+      "tl": "Pagod ako",
+      "custom": false
+    },
+    {
+      "id": "d019",
+      "cat": "needs",
+      "en": "I want to sleep",
+      "hil": "Gusto ko matulog",
+      "tl": "Gusto kong matulog",
+      "custom": false
+    },
+    {
+      "id": "d020",
+      "cat": "needs",
+      "en": "I want to rest",
+      "hil": "Gusto ko magpahuway",
+      "tl": "Gusto kong magpahinga",
+      "custom": false
+    },
+    {
+      "id": "d021",
+      "cat": "needs",
+      "en": "Please help me",
+      "hil": "Palihog buligi ako",
+      "tl": "Tulungan mo ako",
+      "custom": false
+    },
+    {
+      "id": "d022",
+      "cat": "needs",
+      "en": "I am cold",
+      "hil": "Ginatugnaw ako",
+      "tl": "Nilalamig ako",
+      "custom": false
+    },
+    {
+      "id": "d023",
+      "cat": "needs",
+      "en": "I feel hot",
+      "hil": "Mainit sa akon",
+      "tl": "Naiinitan ako",
+      "custom": false
+    },
+    {
+      "id": "d024",
+      "cat": "needs",
+      "en": "Please come here",
+      "hil": "Palihog kadto diri",
+      "tl": "Pakilapit dito",
+      "custom": false
+    },
+    {
+      "id": "d025",
+      "cat": "greetings",
+      "en": "Hello",
+      "hil": "Kamusta",
+      "tl": "Kumusta",
+      "custom": false
+    },
+    {
+      "id": "d026",
+      "cat": "greetings",
+      "en": "Good morning",
+      "hil": "Maayong aga",
+      "tl": "Magandang umaga",
+      "custom": false
+    },
+    {
+      "id": "d027",
+      "cat": "greetings",
+      "en": "Good afternoon",
+      "hil": "Maayong hapon",
+      "tl": "Magandang hapon",
+      "custom": false
+    },
+    {
+      "id": "d028",
+      "cat": "greetings",
+      "en": "Good evening",
+      "hil": "Maayong gab-i",
+      "tl": "Magandang gabi",
+      "custom": false
+    },
+    {
+      "id": "d029",
+      "cat": "greetings",
+      "en": "How are you?",
+      "hil": "Kamusta ka?",
+      "tl": "Kumusta ka?",
+      "custom": false
+    },
+    {
+      "id": "d030",
+      "cat": "greetings",
+      "en": "I am fine",
+      "hil": "Maayo man ako",
+      "tl": "Ayos lang ako",
+      "custom": false
+    },
+    {
+      "id": "d031",
+      "cat": "greetings",
+      "en": "What is your name?",
+      "hil": "Ano ang imo ngalan?",
+      "tl": "Ano ang pangalan mo?",
+      "custom": false
+    },
+    {
+      "id": "d032",
+      "cat": "greetings",
+      "en": "Nice to meet you",
+      "hil": "Nalipay ako nga nakilala ta ka",
+      "tl": "Ikinagagalak kitang makilala",
+      "custom": false
+    },
+    {
+      "id": "d033",
+      "cat": "greetings",
+      "en": "You are welcome",
+      "hil": "Wala sang anuman",
+      "tl": "Walang anuman",
+      "custom": false
+    },
+    {
+      "id": "d034",
+      "cat": "greetings",
+      "en": "Excuse me",
+      "hil": "Pasayloha ako",
+      "tl": "Paumanhin",
+      "custom": false
+    },
+    {
+      "id": "d035",
+      "cat": "greetings",
+      "en": "See you again",
+      "hil": "Asta sa liwat",
+      "tl": "Hanggang sa muli",
+      "custom": false
+    },
+    {
+      "id": "d036",
+      "cat": "greetings",
+      "en": "Take care",
+      "hil": "Halong",
+      "tl": "Mag-iingat ka",
+      "custom": false
+    },
+    {
+      "id": "d037",
+      "cat": "feelings",
+      "en": "I am happy",
+      "hil": "Nalipay ako",
+      "tl": "Masaya ako",
+      "custom": false
+    },
+    {
+      "id": "d038",
+      "cat": "feelings",
+      "en": "I am sad",
+      "hil": "Masubo ako",
+      "tl": "Malungkot ako",
+      "custom": false
+    },
+    {
+      "id": "d039",
+      "cat": "feelings",
+      "en": "I am scared",
+      "hil": "Hinadlukan ako",
+      "tl": "Natatakot ako",
+      "custom": false
+    },
+    {
+      "id": "d040",
+      "cat": "feelings",
+      "en": "I am angry",
+      "hil": "Akig ako",
+      "tl": "Galit ako",
+      "custom": false
+    },
+    {
+      "id": "d041",
+      "cat": "feelings",
+      "en": "I am okay",
+      "hil": "Okay lang ako",
+      "tl": "Ayos lang ako",
+      "custom": false
+    },
+    {
+      "id": "d042",
+      "cat": "feelings",
+      "en": "I am not okay",
+      "hil": "Indi ako okay",
+      "tl": "Hindi ako ayos",
+      "custom": false
+    },
+    {
+      "id": "d043",
+      "cat": "feelings",
+      "en": "I love you",
+      "hil": "Palangga ta ka",
+      "tl": "Mahal kita",
+      "custom": false
+    },
+    {
+      "id": "d044",
+      "cat": "feelings",
+      "en": "I miss you",
+      "hil": "Ginahidlaw ako sa imo",
+      "tl": "Namimiss kita",
+      "custom": false
+    },
+    {
+      "id": "d045",
+      "cat": "feelings",
+      "en": "I am worried",
+      "hil": "Nagakabalaka ako",
+      "tl": "Nag-aalala ako",
+      "custom": false
+    },
+    {
+      "id": "d046",
+      "cat": "feelings",
+      "en": "I am bored",
+      "hil": "Ginaboring ako",
+      "tl": "Nababagot ako",
+      "custom": false
+    },
+    {
+      "id": "d047",
+      "cat": "feelings",
+      "en": "Thank you for helping me",
+      "hil": "Salamat sa pagbulig sa akon",
+      "tl": "Salamat sa pagtulong sa akin",
+      "custom": false
+    },
+    {
+      "id": "d048",
+      "cat": "feelings",
+      "en": "I am sorry",
+      "hil": "Pasensya na",
+      "tl": "Patawad",
+      "custom": false
+    },
+    {
+      "id": "d049",
+      "cat": "health",
+      "en": "I am in pain",
+      "hil": "Ginasakitan ako",
+      "tl": "Nasasaktan ako",
+      "custom": false
+    },
+    {
+      "id": "d050",
+      "cat": "health",
+      "en": "My head hurts",
+      "hil": "Ginasakit ang akon ulo",
+      "tl": "Masakit ang ulo ko",
+      "custom": false
+    },
+    {
+      "id": "d051",
+      "cat": "health",
+      "en": "My stomach hurts",
+      "hil": "Ginasakit ang akon tiyan",
+      "tl": "Masakit ang tiyan ko",
+      "custom": false
+    },
+    {
+      "id": "d052",
+      "cat": "health",
+      "en": "My chest hurts",
+      "hil": "Ginasakit ang akon dughan",
+      "tl": "Masakit ang dibdib ko",
+      "custom": false
+    },
+    {
+      "id": "d053",
+      "cat": "health",
+      "en": "I feel dizzy",
+      "hil": "Ginalipong ako",
+      "tl": "Nahihilo ako",
+      "custom": false
+    },
+    {
+      "id": "d054",
+      "cat": "health",
+      "en": "It is hard to breathe",
+      "hil": "Budlay ako makaginhawa",
+      "tl": "Hirap akong huminga",
+      "custom": false
+    },
+    {
+      "id": "d055",
+      "cat": "health",
+      "en": "I need my medicine",
+      "hil": "Kinahanglan ko ang akon bulong",
+      "tl": "Kailangan ko ang gamot ko",
+      "custom": false
+    },
+    {
+      "id": "d056",
+      "cat": "health",
+      "en": "Please call the doctor",
+      "hil": "Palihog tawga ang doktor",
+      "tl": "Pakitawag ang doktor",
+      "custom": false
+    },
+    {
+      "id": "d057",
+      "cat": "health",
+      "en": "Please call my family",
+      "hil": "Palihog tawga ang akon pamilya",
+      "tl": "Pakitawag ang pamilya ko",
+      "custom": false
+    },
+    {
+      "id": "d058",
+      "cat": "health",
+      "en": "Take me to the hospital",
+      "hil": "Dalha ako sa ospital",
+      "tl": "Dalhin mo ako sa ospital",
+      "custom": false
+    },
+    {
+      "id": "d059",
+      "cat": "health",
+      "en": "Emergency! I need help!",
+      "hil": "Emergency! Kinahanglan ko sang bulig!",
+      "tl": "Emergency! Kailangan ko ng tulong!",
+      "custom": false
+    },
+    {
+      "id": "d060",
+      "cat": "health",
+      "en": "I feel better now",
+      "hil": "Mas maayo na ako subong",
+      "tl": "Mas mabuti na ako ngayon",
+      "custom": false
+    },
+    {
+      "id": "d061",
+      "cat": "food",
+      "en": "Rice",
+      "hil": "Kan-on",
+      "tl": "Kanin",
+      "custom": false
+    },
+    {
+      "id": "d062",
+      "cat": "food",
+      "en": "Water",
+      "hil": "Tubig",
+      "tl": "Tubig",
+      "custom": false
+    },
+    {
+      "id": "d063",
+      "cat": "food",
+      "en": "Coffee",
+      "hil": "Kape",
+      "tl": "Kape",
+      "custom": false
+    },
+    {
+      "id": "d064",
+      "cat": "food",
+      "en": "Bread",
+      "hil": "Tinapay",
+      "tl": "Tinapay",
+      "custom": false
+    },
+    {
+      "id": "d065",
+      "cat": "food",
+      "en": "Fish",
+      "hil": "Isda",
+      "tl": "Isda",
+      "custom": false
+    },
+    {
+      "id": "d066",
+      "cat": "food",
+      "en": "Chicken",
+      "hil": "Manok",
+      "tl": "Manok",
+      "custom": false
+    },
+    {
+      "id": "d067",
+      "cat": "food",
+      "en": "Vegetables",
+      "hil": "Utanon",
+      "tl": "Gulay",
+      "custom": false
+    },
+    {
+      "id": "d068",
+      "cat": "food",
+      "en": "Fruit",
+      "hil": "Prutas",
+      "tl": "Prutas",
+      "custom": false
+    },
+    {
+      "id": "d069",
+      "cat": "food",
+      "en": "It is delicious",
+      "hil": "Namit",
+      "tl": "Masarap",
+      "custom": false
+    },
+    {
+      "id": "d070",
+      "cat": "food",
+      "en": "More please",
+      "hil": "Palihog dugangi",
+      "tl": "Dagdagan pa, pakiusap",
+      "custom": false
+    },
+    {
+      "id": "d071",
+      "cat": "food",
+      "en": "Enough, thank you",
+      "hil": "Tama na, salamat",
+      "tl": "Tama na, salamat",
+      "custom": false
+    },
+    {
+      "id": "d072",
+      "cat": "food",
+      "en": "I am full",
+      "hil": "Bus-og na ako",
+      "tl": "Busog na ako",
+      "custom": false
+    },
+    {
+      "id": "d073",
+      "cat": "people",
+      "en": "Mother",
+      "hil": "Nanay",
+      "tl": "Nanay",
+      "custom": false
+    },
+    {
+      "id": "d074",
+      "cat": "people",
+      "en": "Father",
+      "hil": "Tatay",
+      "tl": "Tatay",
+      "custom": false
+    },
+    {
+      "id": "d075",
+      "cat": "people",
+      "en": "Brother",
+      "hil": "Utod nga lalaki",
+      "tl": "Kapatid na lalaki",
+      "custom": false
+    },
+    {
+      "id": "d076",
+      "cat": "people",
+      "en": "Sister",
+      "hil": "Utod nga bayi",
+      "tl": "Kapatid na babae",
+      "custom": false
+    },
+    {
+      "id": "d077",
+      "cat": "people",
+      "en": "Grandmother",
+      "hil": "Lola",
+      "tl": "Lola",
+      "custom": false
+    },
+    {
+      "id": "d078",
+      "cat": "people",
+      "en": "Grandfather",
+      "hil": "Lolo",
+      "tl": "Lolo",
+      "custom": false
+    },
+    {
+      "id": "d079",
+      "cat": "people",
+      "en": "Friend",
+      "hil": "Abyan",
+      "tl": "Kaibigan",
+      "custom": false
+    },
+    {
+      "id": "d080",
+      "cat": "people",
+      "en": "Teacher",
+      "hil": "Manunudlo",
+      "tl": "Guro",
+      "custom": false
+    },
+    {
+      "id": "d081",
+      "cat": "people",
+      "en": "Doctor",
+      "hil": "Doktor",
+      "tl": "Doktor",
+      "custom": false
+    },
+    {
+      "id": "d082",
+      "cat": "people",
+      "en": "Nurse",
+      "hil": "Nars",
+      "tl": "Nars",
+      "custom": false
+    },
+    {
+      "id": "d083",
+      "cat": "people",
+      "en": "Caregiver",
+      "hil": "Manug-atipan",
+      "tl": "Tagapag-alaga",
+      "custom": false
+    },
+    {
+      "id": "d084",
+      "cat": "people",
+      "en": "Where is my family?",
+      "hil": "Diin ang akon pamilya?",
+      "tl": "Nasaan ang pamilya ko?",
+      "custom": false
+    },
+    {
+      "id": "d085",
+      "cat": "places",
+      "en": "I want to go home",
+      "hil": "Gusto ko magpauli",
+      "tl": "Gusto kong umuwi",
+      "custom": false
+    },
+    {
+      "id": "d086",
+      "cat": "places",
+      "en": "I want to go outside",
+      "hil": "Gusto ko magguwa",
+      "tl": "Gusto kong lumabas",
+      "custom": false
+    },
+    {
+      "id": "d087",
+      "cat": "places",
+      "en": "Take me to the bathroom",
+      "hil": "Dalha ako sa kasilyas",
+      "tl": "Dalhin mo ako sa banyo",
+      "custom": false
+    },
+    {
+      "id": "d088",
+      "cat": "places",
+      "en": "I want to go to church",
+      "hil": "Gusto ko magkadto sa simbahan",
+      "tl": "Gusto kong pumunta sa simbahan",
+      "custom": false
+    },
+    {
+      "id": "d089",
+      "cat": "places",
+      "en": "House",
+      "hil": "Balay",
+      "tl": "Bahay",
+      "custom": false
+    },
+    {
+      "id": "d090",
+      "cat": "places",
+      "en": "School",
+      "hil": "Eskwelahan",
+      "tl": "Paaralan",
+      "custom": false
+    },
+    {
+      "id": "d091",
+      "cat": "places",
+      "en": "Market",
+      "hil": "Merkado",
+      "tl": "Palengke",
+      "custom": false
+    },
+    {
+      "id": "d092",
+      "cat": "places",
+      "en": "Hospital",
+      "hil": "Ospital",
+      "tl": "Ospital",
+      "custom": false
+    },
+    {
+      "id": "d093",
+      "cat": "places",
+      "en": "Pharmacy",
+      "hil": "Botika",
+      "tl": "Botika",
+      "custom": false
+    },
+    {
+      "id": "d094",
+      "cat": "places",
+      "en": "Please take me there",
+      "hil": "Palihog dalha ako didto",
+      "tl": "Pakidala ako doon",
+      "custom": false
+    },
+    {
+      "id": "d095",
+      "cat": "places",
+      "en": "It is far",
+      "hil": "Malayo ina",
+      "tl": "Malayo iyon",
+      "custom": false
+    },
+    {
+      "id": "d096",
+      "cat": "places",
+      "en": "It is near",
+      "hil": "Malapit ina",
+      "tl": "Malapit lang iyon",
+      "custom": false
+    }
+  ]
+}
